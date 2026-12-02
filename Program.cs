@@ -110,6 +110,20 @@ while (cmdSource.GetNextCommand() is { } line && line != string.Empty)
             }
 
             JsonNode? testCase = root["case"] ?? throw new MissingCase(root);
+
+            // The V4 engine does not collect annotations.
+            string output = root["output"]?.GetValue<string>() ?? "flag";
+            if (output != "flag")
+            {
+                var skipOutputResult = new System.Text.Json.Nodes.JsonObject {
+                    ["seq"] = root["seq"]?.DeepClone(),
+                    ["skipped"] = true,
+                    ["message"] = $"Unsupported output format: {output}",
+                };
+                Console.WriteLine(skipOutputResult.ToJsonString());
+                break;
+            }
+
             string? nullableTestCaseDescription = testCase["description"]?.GetValue<string>();
 
             if (nullableTestCaseDescription is not string testCaseDescription)

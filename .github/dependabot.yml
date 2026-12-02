@@ -13,6 +13,10 @@ updates:
       interval: "daily"
     cooldown:
       default-days: 3
+    ignore:
+      # The images stay on the major version of .NET that the project targets.
+      - dependency-name: "dotnet/*"
+        update-types: ["version-update:semver-major"]
 
   # add test harness configuration here
   - package-ecosystem: "nuget"
