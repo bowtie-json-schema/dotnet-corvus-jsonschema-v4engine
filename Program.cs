@@ -156,15 +156,19 @@ while (cmdSource.GetNextCommand() is { } line && line != string.Empty)
 
             string testDescription = string.Empty;
 
-            var schema = JsonSchema.FromText(
-                schemaText, fakeURI,
-                new JsonSchema.Options(additionalDocumentResolver: resolver, fallbackVocabulary: defaultVocabulary,
-                                       alwaysAssertFormat: validateFormat, allowFileSystemAndHttpResolution: false),
-                refreshCache: true);
             System.Text.Json.Nodes.JsonArray? tests = testCase["tests"]?.AsArray() ?? throw new MissingTests(testCase);
 
             try
             {
+                // Inside the try: a schema the engine cannot compile is an error for this case alone. Thrown from
+                // outside it, the exception ends the process, and Bowtie then reports the next case as errored too.
+                var schema = JsonSchema.FromText(
+                    schemaText, fakeURI,
+                    new JsonSchema.Options(additionalDocumentResolver: resolver, fallbackVocabulary: defaultVocabulary,
+                                           alwaysAssertFormat: validateFormat,
+                                           allowFileSystemAndHttpResolution: false),
+                    refreshCache: true);
+
                 var results = new System.Text.Json.Nodes.JsonArray();
 
                 foreach (JsonNode? test in tests)
