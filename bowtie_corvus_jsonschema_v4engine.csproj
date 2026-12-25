@@ -21,6 +21,6 @@
 
 
   <ItemGroup>
-    <PackageReference Include="Corvus.Json.Validator" Version="5.8.13" />
+    <PackageReference Include="Corvus.Json.Validator" Version="5.8.16" />
   </ItemGroup>
 </Project>
